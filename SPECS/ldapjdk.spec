@@ -8,7 +8,7 @@ License:          MPLv1.1 or GPLv2+ or LGPLv2+
 
 BuildArch:        noarch
 
-Version:          4.20.0
+Version:          4.21.0
 Release:          1%{?_timestamp}%{?_commit_id}%{?dist}
 # global           _phase -a1
 
@@ -45,6 +45,12 @@ BuildRequires:	  jpackage-utils >= 0:1.5
 %else
 BuildRequires:    javapackages-local
 %endif
+BuildRequires:    slf4j
+%if 0%{?rhel} && 0%{?rhel} <= 7
+# no slf4j-jdk14
+%else
+BuildRequires:    slf4j-jdk14
+%endif
 BuildRequires:    jss >= 4.5.0-1
 
 ################################################################################
@@ -52,6 +58,12 @@ BuildRequires:    jss >= 4.5.0-1
 ################################################################################
 
 Requires:         jpackage-utils >= 0:1.5
+Requires:         slf4j
+%if 0%{?rhel} && 0%{?rhel} <= 7
+# no slf4j-jdk14
+%else
+Requires:         slf4j-jdk14
+%endif
 Requires:         jss >= 4.5.0-1
 
 
@@ -134,6 +146,9 @@ cp -r java-sdk/dist/doc/* $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 
 ################################################################################
 %changelog
+* Mon Jun 10 2019 Dogtag PKI Team <pki-team@redhat.com> 4.21.0-0
+- Rebased to LDAP SDK 4.21.0
+
 * Fri Aug 10 2018 Dogtag PKI Team <pki-team@redhat.com> 4.20.0-0
 - Rebased to LDAP SDK 4.20.0
 
