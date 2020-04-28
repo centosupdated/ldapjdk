@@ -9,7 +9,7 @@ License:          MPLv1.1 or GPLv2+ or LGPLv2+
 BuildArch:        noarch
 
 Version:          4.21.0
-Release:          1%{?_timestamp}%{?_commit_id}%{?dist}
+Release:          2%{?_timestamp}%{?_commit_id}%{?dist}
 # global           _phase -a1
 
 %global spname		ldapsp
@@ -51,7 +51,7 @@ BuildRequires:    slf4j
 %else
 BuildRequires:    slf4j-jdk14
 %endif
-BuildRequires:    jss >= 4.5.0-1
+BuildRequires:    jss >= 4.6.0
 
 ################################################################################
 # Runtime Dependencies
@@ -64,7 +64,7 @@ Requires:         slf4j
 %else
 Requires:         slf4j-jdk14
 %endif
-Requires:         jss >= 4.5.0-1
+Requires:         jss >= 4.6.0
 
 
 %description
@@ -146,9 +146,12 @@ cp -r java-sdk/dist/doc/* $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 
 ################################################################################
 %changelog
-* Mon Jun 10 2019 Dogtag PKI Team <pki-team@redhat.com> 4.21.0-0
+* Thu Oct 31 2019 Red Hat PKI Team <rhcs-maint@redhat.com> 4.21.0-2
+- Bump min required JSS version to 4.6.0
+
+* Mon Jun 10 2019 Red Hat PKI Team <rhcs-maint@redhat.com> 4.21.0-1
 - Rebased to LDAP SDK 4.21.0
 
-* Fri Aug 10 2018 Dogtag PKI Team <pki-team@redhat.com> 4.20.0-0
+* Fri Aug 10 2018 Red Hat PKI Team <rhcs-maint@redhat.com> 4.20.0-0
 - Rebased to LDAP SDK 4.20.0
 
